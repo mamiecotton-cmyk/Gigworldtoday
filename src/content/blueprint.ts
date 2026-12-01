@@ -325,7 +325,7 @@ export const CHAPTERS: Chapter[] = [
       },
     ],
     checklist: [
-      "I downloaded the printable tracker",
+      "I started my weekly tracker",
       "I logged today's hours, miles and costs",
       "I scheduled my Sunday review",
     ],

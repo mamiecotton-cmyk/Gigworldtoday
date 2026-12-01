@@ -94,17 +94,6 @@ export default async function MembersRentalBlueprintPage({ searchParams }: Props
         </div>
 
         <section className="bg-white/90 border border-gray-200 rounded-xl p-5 mb-4">
-          <h2 className="text-lg font-bold mb-1">Bonus: the full PDF and printable tracker</h2>
-          <p className="text-gray-700 text-sm mb-3">Keep a copy for offline reading and printing.</p>
-          <a
-            href="/api/members/rental-blueprint/download"
-            className="inline-block bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-lg"
-          >
-            Download the PDF
-          </a>
-        </section>
-
-        <section className="bg-white/90 border border-gray-200 rounded-xl p-5 mb-4">
           <h2 className="text-lg font-bold mb-1">Ready to book?</h2>
           <p className="text-gray-700 text-sm mb-3">
             My booking tips and the link I use are on this page.

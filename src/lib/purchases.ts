@@ -1,8 +1,6 @@
 import { createServerSupabase, createSupabaseRouteClient } from "@/lib/supabaseServer";
 
 export const RENTAL_BLUEPRINT_SLUG = "rental-blueprint";
-export const RENTAL_BLUEPRINT_FILE = "no-car-gig-blueprint.pdf";
-export const MEMBERS_BUCKET = "members-files";
 
 export type MemberAccess = {
   user: { id: string; email: string | null } | null;

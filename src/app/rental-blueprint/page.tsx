@@ -228,7 +228,7 @@ export default function RentalBlueprintPage() {
           ))}
         </ol>
         <p className="text-gray-700 text-sm mb-4">
-          Plus a bonus: the full PDF and a printable weekly tracker.
+          Plus the weekly tracker is built right in, so you can log your days as you go.
         </p>
         <BuyButton />
       </section>
