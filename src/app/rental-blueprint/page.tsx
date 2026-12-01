@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SubscribeForm from "./SubscribeForm";
+import ShareButton from "@/components/ShareButton";
+import { CHAPTERS } from "@/content/blueprint";
 
 export const metadata: Metadata = {
   title: "I Made $8,000+ in One Month Without My Own Car | The No-Car Gig Blueprint",
@@ -37,15 +39,38 @@ const TIPS = [
   },
 ];
 
-const INSIDE = [
-  "Which platforms to stack",
-  "The best days to rent",
-  "The best vehicles in the rental fleet to drive",
-  "Insurance tips that can save you hundreds",
-  "Security deposit requirements at the major rental companies",
-  "Renting with imperfect credit",
-  "Getting a car for a month without paying for it all at once",
+const WHO = [
+  "You want extra money for the holidays or to cover an unexpected bill",
+  "You don't own a car, or you don't want to put thousands of miles on yours",
+  "You want to run more than one gig app from the same vehicle",
+  "Your credit isn't perfect and you're not sure you can rent",
 ];
+
+function BuyButton({ className = "" }: { className?: string }) {
+  return LIVE ? (
+    <div className={className}>
+      <Link
+        href="/api/checkout"
+        className="inline-block bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-4 rounded-lg text-lg"
+      >
+        Get instant access, $9.99
+      </Link>
+      <p className="text-xs text-gray-500 mt-2">
+        Sign in, pay securely with Stripe, and start reading right away.
+      </p>
+    </div>
+  ) : (
+    <div className={className}>
+      <a
+        href="#free"
+        className="inline-block bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-4 rounded-lg text-lg"
+      >
+        Get the free recap
+      </a>
+      <p className="text-xs text-gray-500 mt-2">The full blueprint is coming soon.</p>
+    </div>
+  );
+}
 
 export default function RentalBlueprintPage() {
   return (
@@ -67,6 +92,7 @@ export default function RentalBlueprintPage() {
           I&apos;m Mamie, a former rental car manager. Here&apos;s exactly how my September
           broke down.
         </p>
+        <BuyButton className="mt-5" />
       </section>
 
       {/* Earnings */}
@@ -167,35 +193,44 @@ export default function RentalBlueprintPage() {
         </p>
       </section>
 
-      {/* Blueprint */}
-      <section className="bg-amber-50 border-l-4 border-amber-500 rounded-xl p-6 mb-8">
-        <h2 className="text-xl font-bold mb-2">
-          {LIVE ? "The full blueprint" : "The full blueprint is coming soon"}
-        </h2>
-        <p className="text-gray-700 mb-3">Inside, I&apos;m covering:</p>
-        <ul className="list-disc pl-5 space-y-1 text-gray-700 mb-4">
-          {INSIDE.map((item) => (
-            <li key={item}>{item}</li>
+      {/* Who it's for */}
+      <section className="mb-8">
+        <h2 className="text-2xl font-bold mb-3">This is for you if...</h2>
+        <ul className="space-y-2">
+          {WHO.map((w) => (
+            <li key={w} className="flex gap-2 text-gray-700">
+              <span className="text-green-600 font-bold">✓</span>
+              <span>{w}</span>
+            </li>
           ))}
         </ul>
-        {LIVE ? (
-          <>
-            <Link
-              href="/api/checkout"
-              className="inline-block bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-lg"
-            >
-              Get the full blueprint, $9.99
-            </Link>
-            <p className="text-xs text-gray-500 mt-2">
-              Sign in, pay securely with Stripe, and get instant access.
-            </p>
-          </>
-        ) : (
-          <p className="text-gray-700 font-semibold">
-            Get the free recap below, and subscribe to my YouTube channel so you don&apos;t
-            miss it.
-          </p>
-        )}
+      </section>
+
+      {/* What's inside */}
+      <section className="bg-amber-50 border-l-4 border-amber-500 rounded-xl p-6 mb-8">
+        <h2 className="text-2xl font-bold mb-1">
+          {LIVE ? "What you get inside" : "What's coming in the full blueprint"}
+        </h2>
+        <p className="text-gray-700 mb-4">
+          {CHAPTERS.length} short sections, about a minute each, each ending in a quick
+          checklist. No big long read. Jump straight to what matters most to you.
+        </p>
+        <ol className="space-y-2 mb-4">
+          {CHAPTERS.map((c, i) => (
+            <li key={c.slug} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-amber-500 text-white text-sm font-bold flex items-center justify-center">
+                {i + 1}
+              </span>
+              <p className="text-gray-800">
+                <strong>{c.title}.</strong> <span className="text-gray-600">{c.blurb}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="text-gray-700 text-sm mb-4">
+          Plus a bonus: the full PDF and a printable weekly tracker.
+        </p>
+        <BuyButton />
       </section>
 
       {/* About Mamie */}
@@ -216,6 +251,14 @@ export default function RentalBlueprintPage() {
           Grab the one-page version of this, and join the weekly GigWorldToday newsletter.
         </p>
         <SubscribeForm downloadHref="/downloads/No-Car-Gig-Blueprint-Overview.pdf" />
+        <div className="mt-4 pt-4 border-t border-gray-200">
+          <p className="text-sm text-gray-700 mb-2">Know someone who could use this?</p>
+          <ShareButton
+            url="/rental-blueprint"
+            title="I made $8,000+ in a month without my own car"
+            text="Mamie's free recap of how she works the gig apps from a weekly rental."
+          />
+        </div>
       </section>
 
       <p className="text-xs text-gray-500">
