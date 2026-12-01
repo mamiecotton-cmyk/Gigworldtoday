@@ -388,3 +388,24 @@ export const CHAPTERS: Chapter[] = [
 export function getChapter(slug: string) {
   return CHAPTERS.find((c) => c.slug === slug);
 }
+
+/**
+ * Navigation metadata for a chapter — no body content. This is the only
+ * chapter data that may be passed to client components. Importing CHAPTERS
+ * (or a full Chapter) from a client component would ship the paid guide in
+ * the public JS bundle, so client components take ChapterMeta props from a
+ * server component instead, and chapter bodies are rendered server-side.
+ */
+export type ChapterMeta = {
+  slug: string;
+  title: string;
+  checklistCount: number;
+};
+
+export function getChapterMeta(): ChapterMeta[] {
+  return CHAPTERS.map((c) => ({
+    slug: c.slug,
+    title: c.title,
+    checklistCount: c.checklist.length,
+  }));
+}

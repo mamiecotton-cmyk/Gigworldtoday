@@ -1,17 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { CHAPTERS } from "@/content/blueprint";
+import type { ChapterMeta } from "@/content/blueprint";
 import { useProgress } from "./useProgress";
 
 export function isDone(checked: number[] | undefined, total: number) {
   return !!checked && checked.length >= total;
 }
 
-export default function Sidebar({ current }: { current?: string }) {
+// Receives navigation metadata only (slug/title/checklist size) from the
+// server page — never the chapter bodies, which stay server-side.
+export default function Sidebar({
+  current,
+  chapters,
+}: {
+  current?: string;
+  chapters: ChapterMeta[];
+}) {
   const { progress } = useProgress();
-  const doneCount = CHAPTERS.filter((c) => isDone(progress[c.slug], c.checklist.length)).length;
-  const pct = Math.round((doneCount / CHAPTERS.length) * 100);
+  const doneCount = chapters.filter((c) => isDone(progress[c.slug], c.checklistCount)).length;
+  const pct = Math.round((doneCount / chapters.length) * 100);
 
   return (
     <nav aria-label="Blueprint sections" className="bg-white/90 border border-gray-200 rounded-xl p-4">
@@ -19,14 +27,14 @@ export default function Sidebar({ current }: { current?: string }) {
         The No-Car Gig Blueprint
       </Link>
       <p className="text-xs text-gray-500 mb-1">
-        {doneCount} of {CHAPTERS.length} sections done
+        {doneCount} of {chapters.length} sections done
       </p>
       <div className="h-2 bg-gray-200 rounded-full mb-4" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
         <div className="h-2 bg-amber-500 rounded-full transition-all" style={{ width: `${pct}%` }} />
       </div>
       <ol className="space-y-1">
-        {CHAPTERS.map((c, i) => {
-          const done = isDone(progress[c.slug], c.checklist.length);
+        {chapters.map((c, i) => {
+          const done = isDone(progress[c.slug], c.checklistCount);
           const active = c.slug === current;
           return (
             <li key={c.slug}>

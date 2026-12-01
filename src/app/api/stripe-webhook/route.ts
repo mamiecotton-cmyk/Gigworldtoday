@@ -40,7 +40,9 @@ export async function POST(req: Request) {
         const { error } = await supabase.from("purchases").upsert(
           {
             user_id: userId,
-            email: email.toLowerCase(),
+            // Stored normalized (trimmed + lowercased) so the exact-match
+            // ownership lookup in lib/purchases.ts can use .eq on email.
+            email: email.trim().toLowerCase(),
             product_slug: productSlug,
             stripe_session_id: session.id,
             amount_cents: session.amount_total,

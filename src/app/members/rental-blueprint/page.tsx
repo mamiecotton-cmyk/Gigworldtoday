@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getMemberAccess, RENTAL_BLUEPRINT_SLUG } from "@/lib/purchases";
-import { CHAPTERS } from "@/content/blueprint";
+import { CHAPTERS, getChapterMeta } from "@/content/blueprint";
 import ShareButton from "@/components/ShareButton";
 import Sidebar from "./Sidebar";
 
@@ -67,7 +67,7 @@ export default async function MembersRentalBlueprintPage({ searchParams }: Props
   return (
     <main className="max-w-5xl mx-auto px-4 py-8 grid gap-6 md:grid-cols-[260px_1fr]">
       <aside className="md:sticky md:top-4 self-start">
-        <Sidebar />
+        <Sidebar chapters={getChapterMeta()} />
       </aside>
 
       <div>
